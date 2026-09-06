@@ -44,10 +44,11 @@ insert() {
 
     # values 
 
-    read -p "insert values ($(head -1 ./DB/$db_name/$table_name | cut -d ',' -f2- )): " values
-    values=$(echo $values | sed 's/ /,/')
-    tmp1=($(head -1 ./DB/$db_name/$table_name | cut -d ',' -f2- ))
-    tmp2=($values)
+    read -p "insert values ($(head -1 ./DB/$db_name/$table_name | cut -d ',' -f2- )): " t_values
+    values=$(echo $t_values | sed 's/ /,/g')
+    tmp1=($(head -1 ./DB/$db_name/$table_name | cut -d ',' -f2- | sed 's/,/ /g'))
+    tmp2=($t_values)
+    echo $t_values
     if [[ ${#tmp1[@]} -lt ${#tmp2[@]} ]]; then
         echo -e "${BRed}input values r more than table columns (you can isert only ${#tmp1[@]} values in this table)${Color_Off} \n----------------------"
         options

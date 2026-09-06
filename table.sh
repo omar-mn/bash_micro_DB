@@ -50,9 +50,10 @@ create_table() {
                 echo -e "${BRed}this table already exists${Color_Off} \n----------------------"
                 options
             else
-                read -p "insert table fields (EX: first_name last_name ,....): " table_fields
-                table_fields=$(echo $table_fields | sed 's/ /,/')
-                table_fields=(id,$table_fields)
+                read -p "insert table fields (EX: first_name last_name ,....): " fields
+                t_fields=$(echo $fields | sed 's/ /,/g')
+                table_fields="id,$t_fields"
+		echo $table_fields
 
                 if is_repeated_columns table_fields; then
                     echo -e "${BRed}field names can't be rebeated, choose a uniqe name for each column${Color_Off} \n----------------------"
@@ -65,7 +66,7 @@ create_table() {
         fi
     else
         echo -e "${BRed}the table name must start with a letter!${Color_Off}\n----------------------"
-        create_db
+        create_table
     fi
 }
 
@@ -96,11 +97,11 @@ edit_table() {
 }
 
 select_query() {
-    read -p "enter table name you want to delete: " table_name
+    read -p "enter table name you want to apply query: " table_name
 
     if table_exist $db_name $table_name; then
-        read -p "enter columns u want to display ($(head -1 ./DB/$db_name/$table_name | cut -d ' ' -f2- )): " columns
-        
+        # read -p "enter columns u want to display ($(head -1 ./DB/$db_name/$table_name | cut -d ' ' -f2- )): " columns
+
         echo -e "----------------------"
         cat ./DB/$db_name/$table_name | csvlook
         echo -e "----------------------"

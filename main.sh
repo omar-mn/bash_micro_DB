@@ -31,7 +31,7 @@ options() {
             "Exit")
                 exit 0;;
             *)
-                echo -e "---------------------- \ninvalid option, fk off \n---------------------- \n"
+                echo -e "---------------------- \${BRed}ninvalid option${Color_Off} \n---------------------- \n"
                 ./main.sh;;
         esac
     done
@@ -42,15 +42,15 @@ create_db() {
 
     if start_letter $db_name; then
         if db_exist $db_name; then
-                echo -e "this DB already exists \n----------------------"
+                echo -e "${BRed}this DB already exists ${Color_Off}\n----------------------"
                 options
             else
                 mkdir ./DB/$db_name
-                echo -e "$dbname DB created, yeppii \n----------------------"
+                echo -e "${BGreen}$dbname DB created, yeppii${Color_Off} \n----------------------"
                 options
         fi
     else
-        echo -e "the DB name must start with a letter!\n----------------------"
+        echo -e "${BRed}the DB name must start with a letter!${Color_Off}\n----------------------"
         create_db
     fi
 }
@@ -60,10 +60,10 @@ delete_db() {
 
     if db_exist $db_name; then
         rm -rf ./DB/$db_name
-        echo -e "$db_name deleted successfuly! \n----------------------"
+        echo -e "${BGreen}$db_name deleted successfuly!${Color_Off} \n----------------------"
         options
     else
-        echo -e "no DBS exists with this name \n----------------------"
+        echo -e "${BRed}no DBS exists with this name${Color_Off} \n----------------------"
         options
     fi
 }
@@ -76,7 +76,7 @@ connect_to_db() {
         ./table.sh $db_name
         options
     else   
-        echo -e "no DBS exists with this name \n----------------------"
+        echo -e "${BRed}no DBS exists with this name${Color_Off} \n----------------------"
         options
     fi
 }
