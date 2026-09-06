@@ -103,7 +103,7 @@ select_query() {
         # read -p "enter columns u want to display ($(head -1 ./DB/$db_name/$table_name | cut -d ' ' -f2- )): " columns
 
         echo -e "----------------------"
-        cat ./DB/$db_name/$table_name | csvlook
+        cat ./DB/$db_name/$table_name | csvlook | grep -v Error
         echo -e "----------------------"
         options
     else

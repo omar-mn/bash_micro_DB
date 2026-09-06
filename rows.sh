@@ -64,9 +64,9 @@ insert() {
 
 delete_row() {
     read -p "enter raw id you want to delete: " id
-    line=$(cat ./DB/$db_name/$table_name | grep $id)
+    line=$(cat ./DB/$db_name/$table_name | grep -w "$id")
     if [[ x"${line}" != "x" ]]; then
-        sed -i "/$id/d" ./DB/$db_name/$table_name
+        sed -i "/$line/d" ./DB/$db_name/$table_name
         echo -e "${BGreen}line deleted ($line)${Color_Off} \n----------------------"
         options
     else
